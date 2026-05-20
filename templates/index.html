@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jarkon ikkunan ohi menevät junat</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="page">
+
+    <!-- Header images showing window view and map location -->
+    <div class="header-images">
+      <img src="{{ url_for('static', filename='view.png') }}" alt="Näkymä ikkunasta radalle">
+      <img src="{{ url_for('static', filename='map.png') }}" alt="Sijainti kartalla">
+    </div>
+
+    <h1>Jarkon ikkunan ohi menevät junat</h1>
+    <div class="subtitle">Säde: {{ radius }} m</div>
+    <div id="status" class="status"></div>
+    <div id="statsbar" class="statsbar"></div>
+    <div id="stats-meta" class="stats-meta"></div>
+
+    <h2>Juuri nyt lähellä</h2>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Aika</th>
+            <th>Juna</th>
+            <th>Reitti</th>
+            <th>Etäisyys</th>
+          </tr>
+        </thead>
+        <tbody id="body">
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Viimeisten kolmen tunnin junat</h2>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Aika</th>
+            <th>Juna</th>
+            <th>Reitti</th>
+          </tr>
+        </thead>
+        <tbody id="history-body">
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+
+  <footer class="footer">
+    <div class="footer-text">
+      Junasijaintidata:
+      <a href="https://www.digitraffic.fi/" target="_blank">
+        Traficom / Digitraffic API
+      </a>
+      · Lisenssi: CC BY 4.0
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
